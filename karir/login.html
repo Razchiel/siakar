@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Masuk — SIAKAR Karir</title>
+<link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+<div class="auth-page">
+  <!-- LEFT PANEL -->
+  <div class="auth-left">
+    <div class="auth-brand">
+      <div class="auth-brand-logo">
+        <div class="auth-brand-icon">SI</div>
+        <div class="auth-brand-name">
+          <strong>SIAKAR</strong>
+          <span>KARIR · TENAGA KERJA</span>
+        </div>
+      </div>
+      <div class="auth-tagline">
+        <h2>Bangun Karir<br/>Impian <span>Anda</span></h2>
+        <p>Temukan ribuan lowongan kerja dari perusahaan dan instansi terpercaya di seluruh Indonesia. Satu platform, jutaan peluang.</p>
+      </div>
+    </div>
+    <div class="auth-stats">
+      <div class="auth-stat-item">
+        <div class="auth-stat-num">2.4 Jt</div>
+        <div class="auth-stat-label">Pengguna Aktif</div>
+      </div>
+      <div class="auth-stat-item">
+        <div class="auth-stat-num">18 Rb+</div>
+        <div class="auth-stat-label">Lowongan Aktif</div>
+      </div>
+      <div class="auth-stat-item">
+        <div class="auth-stat-num">4.200</div>
+        <div class="auth-stat-label">Perusahaan Mitra</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="auth-right">
+    <div class="auth-form-container">
+      <a href="../index.html" style="display:flex;align-items:center;gap:6px;color:var(--text-muted);font-size:13px;font-weight:700;margin-bottom:32px;">
+        ← Kembali ke Beranda
+      </a>
+      <div class="auth-form-header">
+        <h2 class="auth-form-title">Selamat Datang Kembali</h2>
+        <p class="auth-form-subtitle">Masuk ke akun SIAKAR Karir Anda</p>
+      </div>
+
+      <!-- TOGGLE -->
+      <div class="auth-toggle">
+        <button class="auth-toggle-btn active" id="toggleEmail" onclick="switchMethod('email')">Email</button>
+        <button class="auth-toggle-btn" id="toggleNIK" onclick="switchMethod('nik')">NIK</button>
+      </div>
+
+      <!-- FORM -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label" id="identifierLabel">Alamat Email</label>
+          <input type="text" class="form-control" id="identifier" placeholder="contoh@email.com" required autocomplete="off"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Kata Sandi</label>
+          <div style="position:relative;">
+            <input type="password" class="form-control" id="password" placeholder="Masukkan kata sandi" required/>
+            <button type="button" onclick="togglePassword('password')" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:#9ca3af;">👁</button>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+            <input type="checkbox" style="accent-color:var(--navy-mid);"/> Ingat saya
+          </label>
+          <a href="#" style="font-size:13px;color:var(--navy-light);font-weight:700;">Lupa kata sandi?</a>
+        </div>
+        <div id="errorMsg" style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);color:#dc2626;padding:12px 16px;border-radius:8px;font-size:13px;margin-bottom:16px;display:none;"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:14px;" id="loginBtn">
+          Masuk ke SIAKAR Karir
+        </button>
+      </form>
+
+      <div class="auth-divider">atau gunakan akun demo</div>
+      <button class="btn btn-navy" style="width:100%;justify-content:center;padding:12px;" onclick="fillDemo()">
+        Coba Akun Demo
+      </button>
+
+      <div class="auth-footer-text">
+        Belum punya akun? <a href="signup.html">Daftar Sekarang</a>
+      </div>
+      <div class="auth-footer-text" style="margin-top:8px;">
+        Anda perusahaan? <a href="../rekrut/login.html">Masuk ke SIAKAR Rekrut →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OTP MODAL -->
+<div class="modal-overlay" id="otpModal">
+  <div class="modal">
+    <div class="modal-icon">🔐</div>
+    <h3>Verifikasi 2 Langkah</h3>
+    <p>Kode verifikasi 6 digit telah dikirim ke email Anda. Masukkan kode tersebut untuk melanjutkan.</p>
+    <div class="otp-inputs" id="otpInputs">
+      <input type="text" class="otp-input" maxlength="1" inputmode="numeric"/>
+      <input type="text" class="otp-input" maxlength="1" inputmode="numeric"/>
+      <input type="text" class="otp-input" maxlength="1" inputmode="numeric"/>
+      <input type="text" class="otp-input" maxlength="1" inputmode="numeric"/>
+      <input type="text" class="otp-input" maxlength="1" inputmode="numeric"/>
+      <input type="text" class="otp-input" maxlength="1" inputmode="numeric"/>
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;padding:13px;" onclick="verifyOTP()">
+      Verifikasi &amp; Masuk
+    </button>
+    <div style="margin-top:14px;font-size:13px;color:var(--text-muted);">
+      Tidak menerima kode? <span style="color:var(--navy-light);font-weight:700;cursor:pointer;" onclick="resendOTP()">Kirim ulang</span>
+    </div>
+  </div>
+</div>
+
+<script src="../js/auth.js"></script>
+<script>
+let currentUser = null;
+
+function switchMethod(method) {
+  const label = document.getElementById('identifierLabel');
+  const input = document.getElementById('identifier');
+  document.getElementById('toggleEmail').classList.toggle('active', method === 'email');
+  document.getElementById('toggleNIK').classList.toggle('active', method === 'nik');
+  if (method === 'email') {
+    label.textContent = 'Alamat Email';
+    input.placeholder = 'contoh@email.com';
+    input.type = 'email';
+  } else {
+    label.textContent = 'Nomor Induk Kependudukan (NIK)';
+    input.placeholder = '16 digit NIK Anda';
+    input.type = 'text';
+  }
+}
+
+function fillDemo() {
+  document.getElementById('identifier').value = 'budi@email.com';
+  document.getElementById('password').value = 'password123';
+}
+
+function togglePassword(id) {
+  const input = document.getElementById(id);
+  input.type = input.type === 'password' ? 'text' : 'password';
+}
+
+function handleLogin(e) {
+  e.preventDefault();
+  const identifier = document.getElementById('identifier').value.trim();
+  const password = document.getElementById('password').value;
+  const btn = document.getElementById('loginBtn');
+  const errEl = document.getElementById('errorMsg');
+
+  btn.textContent = 'Memeriksa...'; btn.disabled = true;
+  errEl.style.display = 'none';
+
+  setTimeout(() => {
+    const user = loginWorker(identifier, password);
+    if (user) {
+      currentUser = user;
+      btn.textContent = 'Masuk ke SIAKAR Karir'; btn.disabled = false;
+      showModal('otpModal');
+      setupOTPInputs('#otpInputs');
+      document.querySelector('.otp-input').focus();
+    } else {
+      errEl.textContent = 'Email/NIK atau kata sandi tidak sesuai. Coba gunakan akun demo.';
+      errEl.style.display = 'block';
+      btn.textContent = 'Masuk ke SIAKAR Karir'; btn.disabled = false;
+    }
+  }, 900);
+}
+
+function verifyOTP() {
+  const inputs = document.querySelectorAll('.otp-input');
+  const code = [...inputs].map(i => i.value).join('');
+  if (code.length < 6) { alert('Masukkan kode 6 digit'); return; }
+  // Simulate verification
+  saveSession(currentUser);
+  window.location.href = 'dashboard.html';
+}
+
+function resendOTP() {
+  showToast('Kode verifikasi baru telah dikirim!');
+}
+</script>
+</body>
+</html>

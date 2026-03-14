@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SIAKAR Indonesia — Sistem Informasi Angkatan Kerja Nasional Terpadu</title>
+<link rel="stylesheet" href="css/style.css"/>
+<style>
+body { margin: 0; }
+.counter-section {
+  background: var(--navy-dark); padding: 70px 60px;
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 40px; text-align: center;
+}
+.counter-num {
+  font-family:'Playfair Display',serif; font-size: 48px; font-weight: 800;
+  color: var(--gold); display: block;
+}
+.counter-label { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.counter-divider { width: 1px; background: rgba(255,255,255,0.1); }
+
+.how-section { padding: 100px 60px; background: var(--white); }
+.how-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; margin-top: 60px; }
+.how-card { text-align: center; padding: 36px 28px; }
+.how-num {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy-dark), var(--navy-light));
+  color: var(--gold); font-family:'Playfair Display',serif; font-size: 22px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
+}
+.how-title { font-size: 18px; font-weight: 700; color: var(--navy-dark); margin-bottom: 12px; }
+.how-desc { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+
+.cta-section {
+  background: linear-gradient(135deg, var(--navy-mid), var(--navy-light));
+  padding: 80px 60px; text-align: center; position: relative; overflow: hidden;
+}
+.cta-section::before {
+  content:''; position: absolute; top:-100px; right:-100px;
+  width: 400px; height: 400px; border-radius: 50%;
+  border: 80px solid rgba(201,163,121,0.08);
+}
+.cta-section h2 { font-size: 42px; color: var(--white); margin-bottom: 16px; position: relative; }
+.cta-section h2 span { color: var(--gold); }
+.cta-section p { font-size: 17px; color: rgba(255,255,255,0.65); margin-bottom: 36px; max-width: 520px; margin-left: auto; margin-right: auto; position: relative; }
+.cta-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="landing-nav">
+  <div class="landing-logo">
+    <div class="landing-logo-icon">SI</div>
+    <div class="landing-logo-text">
+      <strong>SIAKAR</strong>
+      <span>INDONESIA</span>
+    </div>
+  </div>
+  <div class="landing-nav-links">
+    <a href="#tentang">Tentang</a>
+    <a href="#produk">Produk</a>
+    <a href="#cara-kerja">Cara Kerja</a>
+    <a href="#kontak">Kontak</a>
+  </div>
+  <div class="landing-nav-actions">
+    <a href="karir/login.html" class="btn btn-outline btn-sm">Masuk</a>
+    <a href="karir/signup.html" class="btn btn-primary btn-sm">Daftar</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      🇮🇩 &nbsp;Platform Resmi Pemerintah Republik Indonesia
+    </div>
+    <h1 class="hero-title">
+      Sistem Informasi<br/>
+      <span>Angkatan Kerja</span><br/>
+      Nasional Terpadu
+    </h1>
+    <p class="hero-subtitle">
+      SIAKAR menghubungkan jutaan tenaga kerja Indonesia dengan ribuan peluang karir dari perusahaan terpercaya dan instansi pemerintah di seluruh nusantara.
+    </p>
+    <div class="hero-actions">
+      <a href="karir/login.html" class="btn btn-primary btn-lg">🎓 Cari Pekerjaan</a>
+      <a href="rekrut/login.html" class="btn btn-outline btn-lg">🏢 Cari Kandidat</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat-card">
+      <div class="hero-stat-num">2.4 Jt</div>
+      <div class="hero-stat-label">Tenaga Kerja Terdaftar</div>
+    </div>
+    <div class="hero-stat-card">
+      <div class="hero-stat-num">18.6 Rb</div>
+      <div class="hero-stat-label">Lowongan Aktif</div>
+    </div>
+    <div class="hero-stat-card">
+      <div class="hero-stat-num">4.200+</div>
+      <div class="hero-stat-label">Perusahaan & Instansi</div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTERS -->
+<div class="counter-section" id="tentang">
+  <div class="counter-item">
+    <span class="counter-num" data-target="2400000">0</span>
+    <div class="counter-label">Tenaga Kerja Aktif</div>
+  </div>
+  <div class="counter-divider"></div>
+  <div class="counter-item">
+    <span class="counter-num" data-target="18600">0</span>
+    <div class="counter-label">Lowongan Tersedia</div>
+  </div>
+  <div class="counter-divider"></div>
+  <div class="counter-item">
+    <span class="counter-num" data-target="4200">0</span>
+    <div class="counter-label">Perusahaan Mitra</div>
+  </div>
+  <div class="counter-divider"></div>
+  <div class="counter-item">
+    <span class="counter-num" data-target="34">0</span>
+    <div class="counter-label">Provinsi Terjangkau</div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="produk">
+  <div class="section-intro">
+    <div class="section-eyebrow">Produk Kami</div>
+    <h2 class="section-heading">Dua Solusi, Satu Ekosistem</h2>
+    <p class="section-desc">SIAKAR hadir dengan dua platform terintegrasi yang dirancang khusus untuk mempertemukan kebutuhan tenaga kerja dan pemberi kerja di seluruh Indonesia.</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card karir">
+      <div class="product-icon">👤</div>
+      <div class="product-title">SIAKAR Karir</div>
+      <div class="product-subtitle">Untuk Tenaga Kerja</div>
+      <p class="product-desc">Platform karir digital untuk pencari kerja Indonesia. Buat profil profesional, temukan lowongan sesuai keahlian, dan pantau lamaran Anda.</p>
+      <ul class="product-features">
+        <li>CV Digital & Portofolio Online</li>
+        <li>Rekomendasi Lowongan Berbasis AI</li>
+        <li>Pelacakan Status Lamaran Real-time</li>
+        <li>Program Pengembangan Kompetensi</li>
+        <li>Insight Karir & Tren Industri</li>
+      </ul>
+      <a href="karir/login.html" class="btn btn-navy">Masuk sebagai Tenaga Kerja →</a>
+    </div>
+    <div class="product-card rekrut">
+      <div class="product-icon">🏢</div>
+      <div class="product-title">SIAKAR Rekrut</div>
+      <div class="product-subtitle">Untuk Perusahaan & Instansi</div>
+      <p class="product-desc">Solusi rekrutmen komprehensif untuk perusahaan dan instansi pemerintah. Temukan kandidat terbaik dengan mudah dan efisien.</p>
+      <ul class="product-features">
+        <li>Posting Lowongan Tanpa Batas</li>
+        <li>Database Kandidat Terverifikasi</li>
+        <li>Analisis Pasar Kerja Nasional</li>
+        <li>Manajemen Lamaran Terpusat</li>
+        <li>Integrasi dengan Data Kependudukan</li>
+      </ul>
+      <a href="rekrut/login.html" class="btn btn-primary">Masuk sebagai Pemberi Kerja →</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="cara-kerja">
+  <div class="section-intro">
+    <div class="section-eyebrow">Cara Kerja</div>
+    <h2 class="section-heading">Mudah, Cepat, Terpercaya</h2>
+    <p class="section-desc">Proses yang sederhana namun efektif untuk menghubungkan talenta terbaik Indonesia dengan peluang yang tepat.</p>
+  </div>
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="how-num">1</div>
+      <div class="how-title">Daftar & Verifikasi</div>
+      <p class="how-desc">Buat akun dengan NIK atau NIB Anda. Sistem kami akan memverifikasi identitas melalui data kependudukan nasional.</p>
+    </div>
+    <div class="how-card">
+      <div class="how-num">2</div>
+      <div class="how-title">Lengkapi Profil</div>
+      <p class="how-desc">Isi profil karir atau profil perusahaan Anda secara lengkap agar mendapatkan rekomendasi yang paling relevan.</p>
+    </div>
+    <div class="how-card">
+      <div class="how-num">3</div>
+      <div class="how-title">Terhubung & Berhasil</div>
+      <p class="how-desc">Temukan lowongan atau kandidat terbaik, kirim lamaran atau undangan, dan mulai perjalanan karir Anda bersama SIAKAR.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="kontak">
+  <h2>Siap Memulai <span>Perjalanan</span> Anda?</h2>
+  <p>Bergabunglah dengan jutaan pengguna yang telah mempercayakan karir dan rekrutmen mereka kepada SIAKAR Indonesia.</p>
+  <div class="cta-buttons">
+    <a href="karir/signup.html" class="btn btn-primary btn-lg">Daftar sebagai Tenaga Kerja</a>
+    <a href="rekrut/signup.html" class="btn btn-outline btn-lg">Daftar sebagai Perusahaan</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="landing-footer">
+  <div>
+    <div class="landing-logo" style="margin-bottom:8px;">
+      <div class="landing-logo-icon">SI</div>
+      <div class="landing-logo-text">
+        <strong>SIAKAR INDONESIA</strong>
+        <span>v1.0</span>
+      </div>
+    </div>
+    <div class="footer-text">© Kementerian X Republik Indonesia. Hak cipta dilindungi.</div>
+  </div>
+  <div style="display:flex;gap:32px;">
+    <a href="#" style="color:rgba(255,255,255,0.4);font-size:13px;">Kebijakan Privasi</a>
+    <a href="#" style="color:rgba(255,255,255,0.4);font-size:13px;">Syarat & Ketentuan</a>
+    <a href="#" style="color:rgba(255,255,255,0.4);font-size:13px;">Bantuan</a>
+  </div>
+</footer>
+
+<script src="js/auth.js"></script>
+<script>
+// Animate counters on scroll
+const counters = document.querySelectorAll('.counter-num[data-target]');
+let animated = false;
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !animated) {
+      animated = true;
+      counters.forEach(counter => {
+        const target = parseInt(counter.dataset.target);
+        let current = 0;
+        const increment = Math.ceil(target / 60);
+        const timer = setInterval(() => {
+          current = Math.min(current + increment, target);
+          counter.textContent = current.toLocaleString('id-ID');
+          if (current >= target) clearInterval(timer);
+        }, 30);
+      });
+    }
+  });
+});
+const section = document.querySelector('.counter-section');
+if (section) observer.observe(section);
+</script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dashboard — SIAKAR Karir</title>
+<link rel="stylesheet" href="../css/style.css"/>
+<style>
+.two-col { display: grid; grid-template-columns: 1fr 320px; gap: 24px; margin-bottom: 28px; }
+.sidebar-widget { background: var(--white); border-radius: 14px; padding: 24px; box-shadow: var(--card-shadow); }
+.profile-complete { text-align: center; padding: 20px; }
+.profile-circle {
+  width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 14px;
+  background: linear-gradient(135deg, var(--navy-light), var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  font-family:'Playfair Display',serif; font-size: 32px; font-weight: 800; color: white;
+  border: 3px solid var(--gold);
+}
+.timeline { list-style: none; position: relative; }
+.timeline::before { content:''; position:absolute; left:14px; top:0; bottom:0; width:2px; background:#e5e7eb; }
+.timeline-item { padding-left:36px; position: relative; margin-bottom: 16px; }
+.timeline-dot {
+  position: absolute; left: 8px; top: 6px; width: 14px; height: 14px;
+  border-radius: 50%; border: 2px solid var(--navy-light); background: var(--white);
+}
+.timeline-dot.done { background: var(--gold); border-color: var(--gold); }
+.timeline-title { font-size: 13px; font-weight: 700; color: var(--navy-dark); }
+.timeline-meta { font-size: 12px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">SI</div>
+        <div class="sidebar-logo-text">
+          <div class="sidebar-logo-title">SIAKAR Karir</div>
+          <div class="sidebar-logo-sub">TENAGA KERJA</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="user-avatar">B</div>
+      <div class="user-info">
+        <div class="user-name">Budi Santoso</div>
+        <div class="user-role">Tenaga Kerja</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-item active" data-id="beranda">
+        <span class="nav-icon">🏠</span> Beranda
+      </div>
+      <div class="nav-item" data-id="profil">
+        <span class="nav-icon">👤</span> Profil Karir (CV Digital)
+      </div>
+      <div class="nav-item" data-id="cari">
+        <span class="nav-icon">🔍</span> Cari Lowongan
+      </div>
+      <div class="nav-item" data-id="pekerjaan">
+        <span class="nav-icon">💼</span> Pekerjaan
+      </div>
+      <div class="nav-item" data-id="lamaran">
+        <span class="nav-icon">📋</span> Lamaran Saya
+      </div>
+      <div class="nav-item" data-id="pesan">
+        <span class="nav-icon">✉️</span> Pesan & Informasi
+        <span style="margin-left:auto;background:#ef4444;color:white;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;">2</span>
+      </div>
+      <div class="nav-item" data-id="insight">
+        <span class="nav-icon">📊</span> Insight Karir
+      </div>
+      <div class="nav-item" data-id="kompetensi">
+        <span class="nav-icon">🎓</span> Pengembangan Kompetensi
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="nav-section-label">Lainnya</div>
+      <div class="nav-item" data-id="about"><span class="nav-icon">ℹ️</span> Tentang SIAKAR</div>
+      <div class="nav-item" data-id="bantuan"><span class="nav-icon">❓</span> Bantuan</div>
+      <div class="nav-item" data-id="privasi"><span class="nav-icon">🔒</span> Kebijakan Privasi</div>
+      <div class="nav-item" data-id="syarat"><span class="nav-icon">📄</span> Syarat & Ketentuan</div>
+      <div class="nav-item" data-id="logout" id="logoutBtn" style="color:#f87171;">
+        <span class="nav-icon">🚪</span> Keluar
+      </div>
+      <div class="sidebar-version">
+        SIAKAR INDONESIA v1.0<br/>
+        © Kementerian X Republik Indonesia
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-search">
+        <span class="topbar-search-icon">🔍</span>
+        <input type="text" placeholder="Cari lowongan, perusahaan, atau keahlian..."/>
+      </div>
+      <div class="topbar-actions">
+        <div class="notif-wrapper">
+          <button class="topbar-btn" id="notifBtn">
+            🔔
+            <span class="notif-dot"></span>
+          </button>
+          <!-- NOTIFICATION DROPDOWN -->
+          <div class="notif-dropdown" id="notifDropdown">
+            <div class="notif-header">
+              <h4>Notifikasi</h4>
+              <span class="notif-mark-all">Tandai semua dibaca</span>
+            </div>
+            <div class="notif-list">
+              <div class="notif-item unread">
+                <div class="notif-icon-wrap notif-icon-green">✅</div>
+                <div class="notif-body">
+                  <div class="notif-title">Lamaran Diterima</div>
+                  <div class="notif-desc">Selamat! Lamaran Anda di PT ABC diterima dan lanjut ke tahap wawancara.</div>
+                  <div class="notif-time">10:30 · 10 Mar 2026</div>
+                </div>
+                <div class="unread-dot"></div>
+              </div>
+              <div class="notif-item unread">
+                <div class="notif-icon-wrap notif-icon-blue">💬</div>
+                <div class="notif-body">
+                  <div class="notif-title">Pesan Baru dari HRD</div>
+                  <div class="notif-desc">HRD mengirimkan pesan terkait jadwal onboarding Anda.</div>
+                  <div class="notif-time">09:15 · 10 Mar 2026</div>
+                </div>
+                <div class="unread-dot"></div>
+              </div>
+              <div class="notif-item">
+                <div class="notif-icon-wrap notif-icon-gold">⭐</div>
+                <div class="notif-body">
+                  <div class="notif-title">Rekomendasi Lowongan</div>
+                  <div class="notif-desc">Ada 5 lowongan baru yang cocok dengan profil Anda.</div>
+                  <div class="notif-time">08:00 · 10 Mar 2026</div>
+                </div>
+              </div>
+              <div class="notif-item">
+                <div class="notif-icon-wrap notif-icon-blue">📋</div>
+                <div class="notif-body">
+                  <div class="notif-title">Profil Dilihat</div>
+                  <div class="notif-desc">PT Digital Solusi melihat profil karir Anda kemarin.</div>
+                  <div class="notif-time">15:45 · 9 Mar 2026</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="topbar-btn">📅</button>
+        <div class="topbar-user">
+          <div class="topbar-avatar">B</div>
+          <span class="topbar-username">Budi Santoso</span>
+          <span style="font-size:10px;color:#9ca3af;">▼</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <div class="page-content">
+
+      <!-- WELCOME -->
+      <div class="page-header">
+        <h1 class="page-title">Selamat Datang di Beranda, Budi 👋</h1>
+        <p class="page-subtitle">Mulai bangun karir Anda dengan melengkapi profil dan mencari peluang kerja yang sesuai dengan minat Anda.</p>
+      </div>
+
+      <!-- STATS -->
+      <div class="stats-grid">
+        <!-- Lamaran Aktif -->
+        <div class="stat-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span class="stat-icon">📋</span>
+            <span class="badge badge-blue">Aktif</span>
+          </div>
+          <div class="stat-value" data-count="2">0</div>
+          <div class="stat-label">Lamaran Aktif</div>
+          <div class="stat-note">Sedang diproses oleh perusahaan</div>
+        </div>
+
+        <!-- Profil Karir -->
+        <div class="stat-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span class="stat-icon">👤</span>
+            <span class="badge badge-gold">85%</span>
+          </div>
+          <div class="stat-value">85<span style="font-size:20px;">%</span></div>
+          <div class="stat-label">Profil Karir</div>
+          <div class="progress-bar"><div class="progress-fill" data-width="85%"></div></div>
+          <div class="stat-note">Lengkapi profil untuk peluang lebih baik</div>
+        </div>
+
+        <!-- Rekomendasi Baru -->
+        <div class="stat-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span class="stat-icon">⭐</span>
+            <span class="badge badge-green">Baru</span>
+          </div>
+          <div class="stat-value" data-count="14">0</div>
+          <div class="stat-label">Rekomendasi Baru</div>
+          <div class="stat-note">Lowongan sesuai keahlian Anda</div>
+        </div>
+      </div>
+
+      <!-- TWO COLUMN LAYOUT -->
+      <div class="two-col">
+        <!-- MAIN LEFT -->
+        <div>
+          <!-- JOB RECOMMENDATIONS -->
+          <div class="section-header">
+            <div class="section-title">🔥 Rekomendasi Lowongan</div>
+            <span class="section-link">Lihat Semua →</span>
+          </div>
+          <div class="jobs-grid">
+            <div class="job-card">
+              <div class="job-company-logo">T</div>
+              <div class="job-title">Software Engineer</div>
+              <div class="job-company">PT Teknologi Nusantara</div>
+              <div class="job-meta">
+                <span class="badge badge-navy">📍 Jakarta</span>
+                <span class="badge badge-blue">Full-time</span>
+              </div>
+              <span class="job-salary">Rp 8–12 juta / bulan</span>
+              <div style="margin-top:12px;display:flex;gap:8px;">
+                <button class="btn btn-primary btn-sm" style="flex:1;justify-content:center;">Lihat Detail</button>
+                <button class="btn btn-navy btn-sm">🔖</button>
+              </div>
+            </div>
+            <div class="job-card">
+              <div class="job-company-logo" style="background:linear-gradient(135deg,#4f46e5,#7c3aed);">D</div>
+              <div class="job-title">Data Analyst</div>
+              <div class="job-company">PT Digital Solusi Indonesia</div>
+              <div class="job-meta">
+                <span class="badge badge-navy">📍 Bandung</span>
+                <span class="badge badge-blue">Full-time</span>
+              </div>
+              <span class="job-salary">Rp 9–14 juta / bulan</span>
+              <div style="margin-top:12px;display:flex;gap:8px;">
+                <button class="btn btn-primary btn-sm" style="flex:1;justify-content:center;">Lihat Detail</button>
+                <button class="btn btn-navy btn-sm">🔖</button>
+              </div>
+            </div>
+            <div class="job-card">
+              <div class="job-company-logo" style="background:linear-gradient(135deg,#059669,#047857);">P</div>
+              <div class="job-title">Product Manager</div>
+              <div class="job-company">PT Inovasi Digital</div>
+              <div class="job-meta">
+                <span class="badge badge-navy">📍 Surabaya</span>
+                <span class="badge badge-green">Remote</span>
+              </div>
+              <span class="job-salary">Rp 15–22 juta / bulan</span>
+              <div style="margin-top:12px;display:flex;gap:8px;">
+                <button class="btn btn-primary btn-sm" style="flex:1;justify-content:center;">Lihat Detail</button>
+                <button class="btn btn-navy btn-sm">🔖</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SKILL DEVELOPMENT -->
+          <div class="skills-section">
+            <div class="section-header">
+              <div class="section-title">🎓 Pengembangan Kompetensi</div>
+              <span class="section-link">Jelajahi Semua</span>
+            </div>
+            <div style="font-size:14px;color:var(--text-muted);margin-bottom:4px;">Top 3 keahlian yang paling dibutuhkan di bidang Anda:</div>
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-rank">1</div>
+                <span class="skill-name">Data Analysis</span>
+                <div class="skill-bar"><div class="skill-fill" data-width="88%"></div></div>
+                <span style="font-size:12px;color:var(--text-muted);width:36px;text-align:right;">88%</span>
+              </div>
+              <div class="skill-item">
+                <div class="skill-rank">2</div>
+                <span class="skill-name">Python Programming</span>
+                <div class="skill-bar"><div class="skill-fill" data-width="74%"></div></div>
+                <span style="font-size:12px;color:var(--text-muted);width:36px;text-align:right;">74%</span>
+              </div>
+              <div class="skill-item">
+                <div class="skill-rank">3</div>
+                <span class="skill-name">Machine Learning</span>
+                <div class="skill-bar"><div class="skill-fill" data-width="61%"></div></div>
+                <span style="font-size:12px;color:var(--text-muted);width:36px;text-align:right;">61%</span>
+              </div>
+            </div>
+            <div style="margin-top:20px;font-size:14px;font-weight:700;color:var(--navy-dark);margin-bottom:12px;">Program Rekomendasi:</div>
+            <div class="recommend-chips">
+              <div class="chip chip-bootcamp">🖥 Bootcamp Data Science</div>
+              <div class="chip chip-cert">🏅 Sertifikasi Google Data Analytics</div>
+              <div class="chip chip-workshop">🔧 Workshop Python Dasar</div>
+              <div class="chip chip-bootcamp">🖥 Bootcamp ML Engineer</div>
+              <div class="chip chip-cert">🏅 Certified Business Analyst</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT WIDGET -->
+        <div>
+          <!-- PROFILE CARD -->
+          <div class="sidebar-widget" style="margin-bottom:20px;">
+            <div class="profile-complete">
+              <div class="profile-circle">B</div>
+              <div style="font-size:16px;font-weight:700;color:var(--navy-dark);margin-bottom:4px;">Budi Santoso</div>
+              <div style="font-size:13px;color:var(--text-muted);margin-bottom:4px;">Software Developer</div>
+              <div class="badge badge-gold" style="margin-bottom:14px;">Jakarta, Indonesia</div>
+              <div style="font-size:13px;color:var(--text-muted);margin-bottom:6px;">Kelengkapan Profil</div>
+              <div style="font-size:26px;font-weight:800;font-family:'Playfair Display',serif;color:var(--navy-dark);">85%</div>
+              <div class="progress-bar" style="margin-top:8px;margin-bottom:14px;"><div class="progress-fill" data-width="85%"></div></div>
+              <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center;">Lengkapi Profil</button>
+            </div>
+          </div>
+
+          <!-- ACTIVITY -->
+          <div class="sidebar-widget" style="margin-bottom:20px;">
+            <div style="font-size:16px;font-weight:700;color:var(--navy-dark);margin-bottom:16px;">📅 Aktivitas Terkini</div>
+            <ul class="timeline">
+              <li class="timeline-item">
+                <div class="timeline-dot done"></div>
+                <div class="timeline-title">Melamar — PT ABC Corp</div>
+                <div class="timeline-meta">Software Engineer · 10 Mar 2026</div>
+              </li>
+              <li class="timeline-item">
+                <div class="timeline-dot done"></div>
+                <div class="timeline-title">Profil diperbarui</div>
+                <div class="timeline-meta">Menambahkan keahlian baru · 8 Mar 2026</div>
+              </li>
+              <li class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-title">Wawancara dijadwalkan</div>
+                <div class="timeline-meta">PT Digital Solusi · 15 Mar 2026</div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- QUICK LINKS -->
+          <div class="sidebar-widget">
+            <div style="font-size:16px;font-weight:700;color:var(--navy-dark);margin-bottom:14px;">⚡ Akses Cepat</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <button class="btn btn-navy" style="justify-content:flex-start;padding:10px 14px;font-size:13px;">📥 Unduh CV Saya</button>
+              <button class="btn btn-outline" style="justify-content:flex-start;padding:10px 14px;font-size:13px;color:var(--navy-mid);border-color:var(--navy-light);">🔗 Bagikan Profil</button>
+              <button class="btn btn-outline" style="justify-content:flex-start;padding:10px 14px;font-size:13px;color:var(--navy-mid);border-color:var(--navy-light);">⚙️ Pengaturan Akun</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /page-content -->
+  </div><!-- /main-content -->
+</div><!-- /layout -->
+
+<script src="../js/auth.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

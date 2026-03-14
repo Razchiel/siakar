@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Daftar — SIAKAR Karir</title>
+<link rel="stylesheet" href="../css/style.css"/>
+<style>
+.signup-steps { display: flex; gap: 8px; margin-bottom: 28px; }
+.step-dot { flex: 1; height: 4px; border-radius: 100px; background: #e5e7eb; transition: all 0.4s ease; }
+.step-dot.active { background: var(--navy-light); }
+.step-dot.done { background: var(--gold); }
+.step-panel { display: none; }
+.step-panel.active { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from {opacity:0;transform:translateX(10px);} to {opacity:1;transform:translateX(0);} }
+.skills-input-wrap { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; border: 1.5px solid #d1d5db; border-radius: 8px; min-height: 52px; cursor: text; }
+.skill-tag { background: var(--navy-dark); color: var(--gold); padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.skill-tag-remove { cursor: pointer; opacity: 0.6; }
+.skill-tag-remove:hover { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="auth-page">
+  <!-- LEFT -->
+  <div class="auth-left">
+    <div class="auth-brand">
+      <div class="auth-brand-logo">
+        <div class="auth-brand-icon">SI</div>
+        <div class="auth-brand-name">
+          <strong>SIAKAR</strong>
+          <span>KARIR · DAFTAR AKUN</span>
+        </div>
+      </div>
+      <div class="auth-tagline">
+        <h2>Mulai Perjalanan<br/><span>Karir</span> Anda</h2>
+        <p>Buat akun SIAKAR Karir dan akses ribuan peluang kerja yang menanti di seluruh Indonesia. Gratis selamanya.</p>
+      </div>
+    </div>
+    <div style="background:rgba(255,255,255,0.05);border-radius:16px;padding:24px;position:relative;z-index:1;">
+      <div style="font-size:14px;color:rgba(255,255,255,0.5);margin-bottom:16px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Keuntungan Mendaftar</div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <span style="color:var(--gold);font-size:16px;">✓</span>
+          <span style="color:rgba(255,255,255,0.75);font-size:14px;">CV Digital profesional yang terverifikasi pemerintah</span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <span style="color:var(--gold);font-size:16px;">✓</span>
+          <span style="color:rgba(255,255,255,0.75);font-size:14px;">Rekomendasi lowongan berbasis keahlian & lokasi</span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <span style="color:var(--gold);font-size:16px;">✓</span>
+          <span style="color:rgba(255,255,255,0.75);font-size:14px;">Akses program pelatihan & sertifikasi gratis</span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <span style="color:var(--gold);font-size:16px;">✓</span>
+          <span style="color:rgba(255,255,255,0.75);font-size:14px;">Pantau status lamaran secara real-time</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="auth-right">
+    <div class="auth-form-container" style="max-width:480px;">
+      <a href="login.html" style="display:flex;align-items:center;gap:6px;color:var(--text-muted);font-size:13px;font-weight:700;margin-bottom:28px;">
+        ← Kembali ke Masuk
+      </a>
+      <div class="auth-form-header">
+        <h2 class="auth-form-title">Buat Akun Baru</h2>
+        <p class="auth-form-subtitle">Lengkapi data diri Anda untuk mendaftar</p>
+      </div>
+
+      <!-- STEPS INDICATOR -->
+      <div class="signup-steps" id="stepsIndicator">
+        <div class="step-dot active" id="step-dot-1"></div>
+        <div class="step-dot" id="step-dot-2"></div>
+        <div class="step-dot" id="step-dot-3"></div>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:20px;" id="stepLabel">Langkah 1 dari 3 — Informasi Pribadi</div>
+
+      <!-- STEP 1 -->
+      <div class="step-panel active" id="step1">
+        <div class="form-group">
+          <label class="form-label">Nama Lengkap</label>
+          <input type="text" class="form-control" id="nama" placeholder="Sesuai KTP Anda" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">NIK (Nomor Induk Kependudukan)</label>
+          <input type="text" class="form-control" id="nik" placeholder="16 digit angka" maxlength="16" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Alamat Email</label>
+          <input type="email" class="form-control" id="email" placeholder="email@contoh.com" required/>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;padding:13px;" onclick="goStep(2)">
+          Lanjutkan →
+        </button>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step-panel" id="step2">
+        <div class="form-group">
+          <label class="form-label">Kata Sandi</label>
+          <div style="position:relative;">
+            <input type="password" class="form-control" id="password" placeholder="Minimal 8 karakter"/>
+            <button type="button" onclick="togglePwd('password')" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:#9ca3af;">👁</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Konfirmasi Kata Sandi</label>
+          <input type="password" class="form-control" id="password2" placeholder="Ulangi kata sandi"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Pendidikan Terakhir</label>
+          <select class="form-control" id="pendidikan">
+            <option value="">Pilih tingkat pendidikan</option>
+            <option>SD / Sederajat</option>
+            <option>SMP / Sederajat</option>
+            <option>SMA/SMK / Sederajat</option>
+            <option>Diploma (D1–D4)</option>
+            <option>Sarjana (S1)</option>
+            <option>Magister (S2)</option>
+            <option>Doktor (S3)</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-navy" style="flex:1;justify-content:center;padding:12px;" onclick="goStep(1)">← Kembali</button>
+          <button class="btn btn-primary" style="flex:2;justify-content:center;padding:12px;" onclick="goStep(3)">Lanjutkan →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step-panel" id="step3">
+        <div class="form-group">
+          <label class="form-label">Keahlian Utama</label>
+          <div class="skills-input-wrap" id="skillsWrap" onclick="document.getElementById('skillInput').focus()">
+            <input type="text" id="skillInput" placeholder="Ketik lalu Enter..." style="border:none;outline:none;font-family:Lato,sans-serif;font-size:14px;flex:1;min-width:120px;" onkeydown="addSkill(event)"/>
+          </div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:6px;">Contoh: JavaScript, Microsoft Excel, Analisis Data</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Lokasi</label>
+          <select class="form-control" id="lokasi">
+            <option value="">Pilih Provinsi</option>
+            <option>DKI Jakarta</option>
+            <option>Jawa Barat</option>
+            <option>Jawa Tengah</option>
+            <option>Jawa Timur</option>
+            <option>Banten</option>
+            <option>DIY Yogyakarta</option>
+            <option>Sumatera Utara</option>
+            <option>Sumatera Selatan</option>
+            <option>Kalimantan Barat</option>
+            <option>Sulawesi Selatan</option>
+            <option>Bali</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div style="margin-bottom:20px;">
+          <label style="display:flex;gap:10px;font-size:13px;cursor:pointer;align-items:flex-start;">
+            <input type="checkbox" id="agree" style="margin-top:3px;accent-color:var(--navy-mid);"/>
+            <span>Saya menyetujui <a href="#" style="color:var(--navy-light);font-weight:700;">Syarat & Ketentuan</a> dan <a href="#" style="color:var(--navy-light);font-weight:700;">Kebijakan Privasi</a> SIAKAR Indonesia.</span>
+          </label>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-navy" style="flex:1;justify-content:center;padding:12px;" onclick="goStep(2)">← Kembali</button>
+          <button class="btn btn-primary" style="flex:2;justify-content:center;padding:12px;" onclick="handleRegister()">Buat Akun</button>
+        </div>
+      </div>
+
+      <div class="auth-footer-text" style="margin-top:20px;">
+        Sudah punya akun? <a href="login.html">Masuk di sini</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal">
+    <div class="modal-icon">🎉</div>
+    <h3>Akun Berhasil Dibuat!</h3>
+    <p>Selamat bergabung di SIAKAR Karir! Akun Anda telah berhasil dibuat dan siap digunakan.</p>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;padding:13px;" onclick="window.location.href='login.html'">
+      Masuk ke Dashboard →
+    </button>
+  </div>
+</div>
+
+<script src="../js/auth.js"></script>
+<script>
+let currentStep = 1;
+const skills = [];
+
+function goStep(step) {
+  if (step > currentStep) {
+    if (!validateStep(currentStep)) return;
+  }
+  document.getElementById(`step${currentStep}`).classList.remove('active');
+  document.getElementById(`step-dot-${currentStep}`).classList.remove('active');
+  document.getElementById(`step-dot-${currentStep}`).classList.add('done');
+  currentStep = step;
+  document.getElementById(`step${currentStep}`).classList.add('active');
+  document.getElementById(`step-dot-${currentStep}`).classList.add('active');
+
+  const labels = ['','Langkah 1 dari 3 — Informasi Pribadi','Langkah 2 dari 3 — Keamanan Akun','Langkah 3 dari 3 — Keahlian & Lokasi'];
+  document.getElementById('stepLabel').textContent = labels[currentStep];
+}
+
+function validateStep(step) {
+  if (step === 1) {
+    if (!document.getElementById('nama').value.trim()) { alert('Nama lengkap harus diisi'); return false; }
+    if (document.getElementById('nik').value.length !== 16) { alert('NIK harus 16 digit'); return false; }
+    if (!document.getElementById('email').value.includes('@')) { alert('Email tidak valid'); return false; }
+  }
+  if (step === 2) {
+    const p1 = document.getElementById('password').value;
+    const p2 = document.getElementById('password2').value;
+    if (p1.length < 8) { alert('Kata sandi minimal 8 karakter'); return false; }
+    if (p1 !== p2) { alert('Konfirmasi kata sandi tidak sesuai'); return false; }
+    if (!document.getElementById('pendidikan').value) { alert('Pilih pendidikan terakhir'); return false; }
+  }
+  return true;
+}
+
+function addSkill(e) {
+  if (e.key === 'Enter' || e.key === ',') {
+    e.preventDefault();
+    const val = e.target.value.trim().replace(',','');
+    if (val && !skills.includes(val)) {
+      skills.push(val);
+      const tag = document.createElement('div');
+      tag.className = 'skill-tag';
+      tag.innerHTML = `${val}<span class="skill-tag-remove" onclick="removeSkill('${val}',this)">✕</span>`;
+      tag.id = 'skill-' + val;
+      document.getElementById('skillsWrap').insertBefore(tag, e.target);
+    }
+    e.target.value = '';
+  }
+}
+
+function removeSkill(name, el) {
+  skills.splice(skills.indexOf(name), 1);
+  el.closest('.skill-tag').remove();
+}
+
+function togglePwd(id) {
+  const input = document.getElementById(id);
+  input.type = input.type === 'password' ? 'text' : 'password';
+}
+
+function handleRegister() {
+  if (!validateStep(3)) return;
+  if (!document.getElementById('agree').checked) { alert('Setujui syarat & ketentuan terlebih dahulu'); return; }
+  if (!document.getElementById('lokasi').value) { alert('Pilih lokasi Anda'); return; }
+  showModal('successModal');
+}
+</script>
+</body>
+</html>

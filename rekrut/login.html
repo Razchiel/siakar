@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Masuk — SIAKAR Rekrut</title>
+<link rel="stylesheet" href="../css/style.css"/>
+<style>
+.auth-left { background: linear-gradient(135deg, #1a2035 0%, var(--navy-mid) 55%, #2e4a8a 100%); }
+</style>
+</head>
+<body>
+<div class="auth-page">
+  <!-- LEFT -->
+  <div class="auth-left">
+    <div class="auth-brand">
+      <div class="auth-brand-logo">
+        <div class="auth-brand-icon">SI</div>
+        <div class="auth-brand-name">
+          <strong>SIAKAR</strong>
+          <span>REKRUT · PERUSAHAAN / INSTANSI</span>
+        </div>
+      </div>
+      <div class="auth-tagline">
+        <h2>Temukan <span>Talenta</span><br/>Terbaik Indonesia</h2>
+        <p>Platform rekrutmen resmi pemerintah yang menghubungkan Anda dengan jutaan kandidat terverifikasi di seluruh nusantara.</p>
+      </div>
+    </div>
+    <div style="background:rgba(255,255,255,0.05);border-radius:16px;padding:20px 24px;position:relative;z-index:1;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:14px;">
+        <div style="text-align:center;">
+          <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:800;color:var(--gold);">4.200+</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px;">Perusahaan Mitra</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:800;color:var(--gold);">850+</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px;">Instansi Pemerintah</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:800;color:var(--gold);">2.4 Jt</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px;">Database Kandidat</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="auth-right">
+    <div class="auth-form-container">
+      <a href="../index.html" style="display:flex;align-items:center;gap:6px;color:var(--text-muted);font-size:13px;font-weight:700;margin-bottom:32px;">
+        ← Kembali ke Beranda
+      </a>
+      <div class="auth-form-header">
+        <h2 class="auth-form-title">Masuk ke SIAKAR Rekrut</h2>
+        <p class="auth-form-subtitle">Platform rekrutmen untuk perusahaan & instansi pemerintah</p>
+      </div>
+
+      <!-- TOGGLE -->
+      <div class="auth-toggle">
+        <button class="auth-toggle-btn active" id="toggleNIB" onclick="switchType('nib')">Perusahaan (NIB)</button>
+        <button class="auth-toggle-btn" id="toggleInstansi" onclick="switchType('instansi')">Instansi Pemerintah</button>
+      </div>
+
+      <form id="rekrutLoginForm" onsubmit="handleRekrutLogin(event)">
+        <div class="form-group">
+          <label class="form-label" id="identLabel">Nomor Induk Berusaha (NIB)</label>
+          <input type="text" class="form-control" id="identifier" placeholder="13 digit NIB" required autocomplete="off"/>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:6px;" id="identHint">Masukkan NIB perusahaan Anda yang terdaftar di OSS.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Kata Sandi</label>
+          <div style="position:relative;">
+            <input type="password" class="form-control" id="password" placeholder="Kata sandi akun perusahaan" required/>
+            <button type="button" onclick="togglePwd()" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:#9ca3af;">👁</button>
+          </div>
+        </div>
+        <div id="errorMsg" style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);color:#dc2626;padding:12px 16px;border-radius:8px;font-size:13px;margin-bottom:16px;display:none;"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:14px;" id="loginBtn">
+          Masuk ke SIAKAR Rekrut
+        </button>
+      </form>
+
+      <div class="auth-divider">atau gunakan akun demo</div>
+      <button class="btn btn-navy" style="width:100%;justify-content:center;padding:12px;" onclick="fillDemo()">
+        Coba Akun Demo Perusahaan
+      </button>
+
+      <div class="auth-footer-text" style="margin-top:20px;">
+        Belum terdaftar? <a href="signup.html">Daftarkan Perusahaan Anda</a>
+      </div>
+      <div class="auth-footer-text" style="margin-top:8px;">
+        Anda pencari kerja? <a href="../karir/login.html">Masuk ke SIAKAR Karir →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH CODE MODAL -->
+<div class="modal-overlay" id="codeModal">
+  <div class="modal">
+    <div class="modal-icon">🔏</div>
+    <h3>Verifikasi Kode Autentikasi</h3>
+    <p>Sistem telah menghasilkan kode autentikasi 12 karakter untuk sesi ini. Konfirmasi kode di bawah untuk melanjutkan.</p>
+    <div class="employer-code-box" id="authCode">A8F3kL92ZxQ1</div>
+    <div style="font-size:13px;color:var(--text-muted);margin-bottom:20px;">
+      Kode ini bersifat rahasia dan hanya berlaku untuk sesi ini. Jangan bagikan kepada siapapun.
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;padding:13px;" onclick="confirmCode()">
+      ✓ Konfirmasi &amp; Masuk
+    </button>
+    <div style="margin-top:12px;">
+      <button onclick="hideModal('codeModal')" style="background:none;border:none;font-size:13px;color:var(--text-muted);cursor:pointer;">Batalkan</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/auth.js"></script>
+<script>
+let currentUser = null;
+
+function switchType(type) {
+  document.getElementById('toggleNIB').classList.toggle('active', type === 'nib');
+  document.getElementById('toggleInstansi').classList.toggle('active', type === 'instansi');
+  const label = document.getElementById('identLabel');
+  const hint = document.getElementById('identHint');
+  const input = document.getElementById('identifier');
+  if (type === 'nib') {
+    label.textContent = 'Nomor Induk Berusaha (NIB)';
+    input.placeholder = '13 digit NIB';
+    hint.textContent = 'Masukkan NIB perusahaan Anda yang terdaftar di OSS.';
+  } else {
+    label.textContent = 'Kode Instansi Pemerintah';
+    input.placeholder = 'Contoh: INST001 atau PEMDA002';
+    hint.textContent = 'Kode instansi diperoleh dari administrator SIASN.';
+  }
+}
+
+function fillDemo() {
+  document.getElementById('identifier').value = '1234567890123';
+  document.getElementById('password').value = 'password123';
+}
+
+function togglePwd() {
+  const input = document.getElementById('password');
+  input.type = input.type === 'password' ? 'text' : 'password';
+}
+
+function generateCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+  let code = '';
+  for (let i = 0; i < 12; i++) code += chars[Math.floor(Math.random() * chars.length)];
+  return code;
+}
+
+function handleRekrutLogin(e) {
+  e.preventDefault();
+  const identifier = document.getElementById('identifier').value.trim();
+  const password = document.getElementById('password').value;
+  const btn = document.getElementById('loginBtn');
+  const errEl = document.getElementById('errorMsg');
+
+  btn.textContent = 'Memeriksa...'; btn.disabled = true;
+  errEl.style.display = 'none';
+
+  setTimeout(() => {
+    const user = loginEmployer(identifier, password);
+    if (user) {
+      currentUser = user;
+      document.getElementById('authCode').textContent = generateCode();
+      showModal('codeModal');
+      btn.textContent = 'Masuk ke SIAKAR Rekrut'; btn.disabled = false;
+    } else {
+      errEl.textContent = 'NIB/Kode Instansi atau kata sandi tidak sesuai. Coba gunakan akun demo.';
+      errEl.style.display = 'block';
+      btn.textContent = 'Masuk ke SIAKAR Rekrut'; btn.disabled = false;
+    }
+  }, 900);
+}
+
+function confirmCode() {
+  saveSession(currentUser);
+  window.location.href = 'dashboard.html';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Daftar Perusahaan — SIAKAR Rekrut</title>
+<link rel="stylesheet" href="../css/style.css"/>
+<style>
+.auth-left { background: linear-gradient(135deg, #1a2035 0%, var(--navy-mid) 55%, #2e4a8a 100%); }
+.signup-steps { display: flex; gap: 8px; margin-bottom: 28px; }
+.step-dot { flex: 1; height: 4px; border-radius: 100px; background: #e5e7eb; transition: all 0.4s ease; }
+.step-dot.active { background: var(--navy-light); }
+.step-dot.done { background: var(--gold); }
+.step-panel { display: none; }
+.step-panel.active { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from {opacity:0;transform:translateX(10px);} to {opacity:1;transform:translateX(0);} }
+</style>
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-left">
+    <div class="auth-brand">
+      <div class="auth-brand-logo">
+        <div class="auth-brand-icon">SI</div>
+        <div class="auth-brand-name">
+          <strong>SIAKAR</strong>
+          <span>REKRUT · DAFTAR MITRA</span>
+        </div>
+      </div>
+      <div class="auth-tagline">
+        <h2>Daftarkan<br/><span>Perusahaan</span> Anda</h2>
+        <p>Bergabunglah sebagai mitra SIAKAR Rekrut dan akses database kandidat terbesar dari seluruh Indonesia.</p>
+      </div>
+    </div>
+    <div style="background:rgba(255,255,255,0.05);border-radius:16px;padding:24px;position:relative;z-index:1;">
+      <div style="font-size:14px;color:rgba(255,255,255,0.5);margin-bottom:16px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Keuntungan Mitra SIAKAR Rekrut</div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <span style="color:var(--gold);font-size:16px;">✓</span>
+          <span style="color:rgba(255,255,255,0.75);font-size:14px;">Akses 2.4 juta kandidat terverifikasi NIK</span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <span style="color:var(--gold);font-size:16px;">✓</span>
+          <span style="color:rgba(255,255,255,0.75);font-size:14px;">Posting lowongan tanpa batas</span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <span style="color:var(--gold);font-size:16px;">✓</span>
+          <span style="color:rgba(255,255,255,0.75);font-size:14px;">Analisis pasar kerja nasional secara real-time</span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <span style="color:var(--gold);font-size:16px;">✓</span>
+          <span style="color:rgba(255,255,255,0.75);font-size:14px;">Manajemen lamaran terpusat & efisien</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-right">
+    <div class="auth-form-container" style="max-width:480px;">
+      <a href="login.html" style="display:flex;align-items:center;gap:6px;color:var(--text-muted);font-size:13px;font-weight:700;margin-bottom:28px;">
+        ← Kembali ke Masuk
+      </a>
+      <div class="auth-form-header">
+        <h2 class="auth-form-title">Daftarkan Perusahaan</h2>
+        <p class="auth-form-subtitle">Lengkapi data perusahaan Anda</p>
+      </div>
+
+      <div class="signup-steps">
+        <div class="step-dot active" id="step-dot-1"></div>
+        <div class="step-dot" id="step-dot-2"></div>
+        <div class="step-dot" id="step-dot-3"></div>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:20px;" id="stepLabel">Langkah 1 dari 3 — Identitas Perusahaan</div>
+
+      <!-- STEP 1 -->
+      <div class="step-panel active" id="step1">
+        <div class="form-group">
+          <label class="form-label">Jenis Entitas</label>
+          <select class="form-control" id="jenis">
+            <option value="">Pilih jenis</option>
+            <option value="swasta">Perusahaan Swasta (PT/CV/UD)</option>
+            <option value="bumn">BUMN / BUMD</option>
+            <option value="pemerintah">Instansi Pemerintah / Dinas</option>
+            <option value="ngo">Yayasan / LSM</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nama Perusahaan / Instansi</label>
+          <input type="text" class="form-control" id="namaPerusahaan" placeholder="PT Teknologi Nusantara" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" id="nibLabel">NIB (Nomor Induk Berusaha)</label>
+          <input type="text" class="form-control" id="nib" placeholder="13 digit NIB dari OSS" maxlength="16" required/>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:6px;">Nomor ini akan digunakan untuk masuk ke SIAKAR Rekrut</div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;padding:13px;" onclick="goStep(2)">
+          Lanjutkan →
+        </button>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step-panel" id="step2">
+        <div class="form-group">
+          <label class="form-label">Email Perusahaan</label>
+          <input type="email" class="form-control" id="emailPerusahaan" placeholder="hr@perusahaan.com" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nomor Telepon</label>
+          <input type="tel" class="form-control" id="telepon" placeholder="+62 21 xxxxxxx" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Sektor Industri</label>
+          <select class="form-control" id="industri">
+            <option value="">Pilih sektor industri</option>
+            <option>Teknologi Informasi</option>
+            <option>Manufaktur</option>
+            <option>Kesehatan</option>
+            <option>Keuangan & Perbankan</option>
+            <option>Pendidikan</option>
+            <option>Pertanian & Agrikultur</option>
+            <option>Konstruksi</option>
+            <option>Pemerintahan</option>
+            <option>Retail & E-commerce</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Lokasi Kantor Pusat</label>
+          <select class="form-control" id="lokasiKantor">
+            <option value="">Pilih Provinsi</option>
+            <option>DKI Jakarta</option>
+            <option>Jawa Barat</option>
+            <option>Jawa Tengah</option>
+            <option>Jawa Timur</option>
+            <option>Kalimantan Barat</option>
+            <option>Sulawesi Selatan</option>
+            <option>Bali</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-navy" style="flex:1;justify-content:center;padding:12px;" onclick="goStep(1)">← Kembali</button>
+          <button class="btn btn-primary" style="flex:2;justify-content:center;padding:12px;" onclick="goStep(3)">Lanjutkan →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step-panel" id="step3">
+        <div class="form-group">
+          <label class="form-label">Kata Sandi Akun</label>
+          <div style="position:relative;">
+            <input type="password" class="form-control" id="password" placeholder="Minimal 8 karakter"/>
+            <button type="button" onclick="togglePwd('password')" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:#9ca3af;">👁</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Konfirmasi Kata Sandi</label>
+          <input type="password" class="form-control" id="password2" placeholder="Ulangi kata sandi"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Jumlah Karyawan</label>
+          <select class="form-control">
+            <option value="">Pilih kisaran</option>
+            <option>1–10 karyawan</option>
+            <option>11–50 karyawan</option>
+            <option>51–200 karyawan</option>
+            <option>201–500 karyawan</option>
+            <option>500+ karyawan</option>
+          </select>
+        </div>
+        <div style="margin-bottom:20px;">
+          <label style="display:flex;gap:10px;font-size:13px;cursor:pointer;align-items:flex-start;">
+            <input type="checkbox" id="agree" style="margin-top:3px;accent-color:var(--navy-mid);"/>
+            <span>Saya menyetujui <a href="#" style="color:var(--navy-light);font-weight:700;">Syarat & Ketentuan</a>, <a href="#" style="color:var(--navy-light);font-weight:700;">Kebijakan Privasi</a>, dan menyatakan bahwa data perusahaan yang dimasukkan adalah benar dan sah.</span>
+          </label>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-navy" style="flex:1;justify-content:center;padding:12px;" onclick="goStep(2)">← Kembali</button>
+          <button class="btn btn-primary" style="flex:2;justify-content:center;padding:12px;" onclick="handleRegister()">Daftarkan Perusahaan</button>
+        </div>
+      </div>
+
+      <div class="auth-footer-text" style="margin-top:20px;">
+        Sudah punya akun? <a href="login.html">Masuk di sini</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal">
+    <div class="modal-icon">🏢</div>
+    <h3>Perusahaan Berhasil Didaftarkan!</h3>
+    <p>Pendaftaran perusahaan Anda sedang diverifikasi oleh sistem. Anda akan menerima konfirmasi melalui email dalam 1×24 jam.</p>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;padding:13px;margin-bottom:10px;" onclick="window.location.href='login.html'">
+      Kembali ke Halaman Masuk →
+    </button>
+  </div>
+</div>
+
+<script src="../js/auth.js"></script>
+<script>
+let currentStep = 1;
+
+function goStep(step) {
+  if (step > currentStep && !validateStep(currentStep)) return;
+  document.getElementById(`step${currentStep}`).classList.remove('active');
+  document.getElementById(`step-dot-${currentStep}`).classList.remove('active');
+  document.getElementById(`step-dot-${currentStep}`).classList.add('done');
+  currentStep = step;
+  document.getElementById(`step${currentStep}`).classList.add('active');
+  document.getElementById(`step-dot-${currentStep}`).classList.add('active');
+  const labels = ['','Langkah 1 dari 3 — Identitas Perusahaan','Langkah 2 dari 3 — Kontak & Industri','Langkah 3 dari 3 — Keamanan Akun'];
+  document.getElementById('stepLabel').textContent = labels[currentStep];
+}
+
+function validateStep(step) {
+  if (step === 1) {
+    if (!document.getElementById('jenis').value) { alert('Pilih jenis entitas'); return false; }
+    if (!document.getElementById('namaPerusahaan').value.trim()) { alert('Nama perusahaan harus diisi'); return false; }
+    if (!document.getElementById('nib').value.trim()) { alert('NIB harus diisi'); return false; }
+  }
+  if (step === 2) {
+    if (!document.getElementById('emailPerusahaan').value.includes('@')) { alert('Email tidak valid'); return false; }
+    if (!document.getElementById('industri').value) { alert('Pilih sektor industri'); return false; }
+  }
+  if (step === 3) {
+    const p1 = document.getElementById('password').value;
+    const p2 = document.getElementById('password2').value;
+    if (p1.length < 8) { alert('Kata sandi minimal 8 karakter'); return false; }
+    if (p1 !== p2) { alert('Konfirmasi kata sandi tidak sesuai'); return false; }
+  }
+  return true;
+}
+
+function togglePwd(id) {
+  const input = document.getElementById(id);
+  input.type = input.type === 'password' ? 'text' : 'password';
+}
+
+function handleRegister() {
+  if (!validateStep(3)) return;
+  if (!document.getElementById('agree').checked) { alert('Setujui syarat & ketentuan terlebih dahulu'); return; }
+  showModal('successModal');
+}
+</script>
+</body>
+</html>
